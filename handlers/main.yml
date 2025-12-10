@@ -1,0 +1,10 @@
+- name: Enable and start Nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: yes
+
+- name: Restart Nginx
+  ansible.builtin.service:
+    name: nginx
+    state: restarted

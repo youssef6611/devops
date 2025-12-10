@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ar">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>صفحة بسيطة ومرتبة</title>
+    <style>
+        :root {
+            --bg: #0f1724;
+            --card: #0b1220;
+            --accent: #06b6d4;
+            --muted: #9aa6b2;
+            --glass: rgba(255, 255, 255, 0.04);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: linear-gradient(180deg, var(--bg) 0%, #071028 100%);
+            color: #e6eef3;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+            padding: 32px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px
+        }
+
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), #7c3aed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700
+        }
+
+        .brand h1 {
+            font-size: 18px;
+            margin: 0
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            margin-left: 16px
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 28px;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            padding: 26px;
+            border-radius: 14px;
+            box-shadow: 0 6px 30px rgba(2, 6, 23, 0.6)
+        }
+
+        .hero-left h2 {
+            margin: 0 0 12px 0;
+            font-size: 28px
+        }
+
+        .hero-left p {
+            color: var(--muted);
+            margin: 0 0 18px
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #022;
+            text-decoration: none;
+            font-weight: 600
+        }
+
+        .card {
+            background: linear-gradient(180deg, var(--card), rgba(255, 255, 255, 0.02));
+            padding: 18px;
+            border-radius: 12px
+        }
+
+        .stats {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px
+        }
+
+        .stat {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            background: var(--glass);
+            text-align: center
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 18px
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 22px
+        }
+
+        .feature {
+            padding: 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.02)
+        }
+
+        footer {
+            margin-top: 28px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        /* responsive */
+        @media (max-width:900px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media (max-width:520px) {
+            .features {
+                grid-template-columns: 1fr
+            }
+
+            .brand h1 {
+                font-size: 15px
+            }
+        }
+
+        /* form styles */
+        .form-row {
+            display: flex;
+            gap: 8px
+        }
+
+        @media (max-width:600px) {
+            .form-row {
+                flex-direction: column
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <div class="logo">ص</div>
+                <div>
+                    <h1>صفحة بسيطة</h1>
+                    <div style="color:var(--muted);font-size:13px">قالب صفحة واحدة — قابل للتعديل</div>
+                </div>
+            </div>
+            <nav>
+                <a href="#features">المزايا</a>
+                <a href="#about">عن</a>
+                <a href="#contact">تواصل</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero card">
+                <div class="hero-left">
+                    <h2>صفحة نظيفة، بسيطة، وسريعة</h2>
+                    <p>قالب صفحة واحد بسيط يمكنك التعديل عليه بسهولة. مناسب لصفحات الهبوط، السير الذاتية، أو عرض مشروع
+                        صغير.</p>
+                    <a class="btn" href="#contact">ابدأ الآن</a>
+
+                    <div class="stats">
+                        <div class="stat">
+                            <strong>3</strong>
+                            <span style="color:var(--muted);font-size:13px">قوالب</span>
+                        </div>
+                        <div class="stat">
+                            <strong>100%</strong>
+                            <span style="color:var(--muted);font-size:13px">متجاوبة</span>
+                        </div>
+                        <div class="stat">
+                            <strong>خفيف</strong>
+                            <span style="color:var(--muted);font-size:13px">تحميل سريع</span>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="card" style="text-align:center">
+                    <h3 style="margin-top:6px;margin-bottom:8px">نموذج سريع</h3>
+                    <p style="color:var(--muted);font-size:14px;margin:0 0 12px">إضافة صورة أو عرض موجز للمشروع هنا.</p>
+                    <div
+                        style="height:140px;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center;color:var(--muted)">
+                        مكان الصورة</div>
+                </aside>
+            </section>
+
+            <section id="features" class="features">
+                <div class="feature card">
+                    <h4 style="margin:0 0 8px">سهل التخصيص</h4>
+                    <p style="margin:0;color:var(--muted);font-size:14px">غيّر الألوان، الخطوط، أو أضف مكونات جديدة
+                        بسهولة.</p>
+                </div>
+                <div class="feature card">
+                    <h4 style="margin:0 0 8px">خفيف الأداء</h4>
+                    <p style="margin:0;color:var(--muted);font-size:14px">تصميم قياسي بدون تبعيات خارجية لتحميل أسرع.
+                    </p>
+                </div>
+                <div class="feature card">
+                    <h4 style="margin:0 0 8px">متجاوب</h4>
+                    <p style="margin:0;color:var(--muted);font-size:14px">يناسب شاشات الهاتف واللوحة والمكتب.</p>
+                </div>
+            </section>
+
+            <section id="about" class="card" style="margin-top:18px">
+                <h3 style="margin-top:0">عن القالب</h3>
+                <p style="color:var(--muted);margin:0">هذا قالب HTML وCSS صفحة واحدة بسيط ونظيف. يمكنك نسخه كاملاً
+                    واستخدامه كتلة انطلاق لمشاريعك.</p>
+            </section>
+
+            <section id="contact" class="card" style="margin-top:18px">
+                <h3 style="margin-top:0">تواصل</h3>
+                <p style="color:var(--muted);margin:0">اختر رسالة جاهزة من القائمة أو اكتب رسالتك ثم اضغط إرسال.
+                    (النموذج محاكاة — يستخدم alert للتأكيد).</p>
+
+                <div style="display:grid;gap:8px;margin-top:8px">
+                    <div class="form-row">
+                        <input id="name" type="text" placeholder="اسمك" value="أحمد علي"
+                            style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+                        <input id="email" type="email" placeholder="البريد الإلكتروني" value="ahmed@example.com"
+                            style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+                    </div>
+
+                    <select id="template"
+                        style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+                        <option value="">اختار رسالة جاهزة...</option>
+                        <option value="inquiry">استفسار عام عن خدمتك</option>
+                        <option value="project">عرض مشروع — تعاون/تطوير</option>
+                        <option value="support">طلب دعم/مشكلة تقنية</option>
+                    </select>
+
+                    <textarea id="message" placeholder="رسالتك" rows="6"
+                        style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">مرحباً،
+
+أرغب في معرفة المزيد عن خدماتكم وكيفية التعاون في مشروع صغير. الرجاء تزويدي بتفاصيل الأسعار والمدة المتوقعة.
+
+تحياتي،
+أحمد</textarea>
+
+                    <div style="display:flex;gap:8px">
+                        <button id="send" class="btn">أرسل</button>
+                        <button id="clear"
+                            style="background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:var(--muted)">مسح</button>
+                    </div>
+
+                    <div style="color:var(--muted);font-size:13px">نموذج يحتوي على أمثلة جاهزة: نص الرسائل يطبع
+                        إفتراضياً في حقل الرسالة ويمكنك التعديل قبل الإرسال.</div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            &copy; <span id="year"></span> صفحة بسيطة — صممها لك ChatGPT
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const templates = {
+            inquiry: `مرحباً،\n\nأرغب في الاستفسار عن خدماتكم بشكل عام. هل يمكنكم تزويدي بمعلومات حول: \n- أنواع الخدمات المتاحة\n- الأسعار التقريبية\n- مواعيد البدء المتاحة\n\nشكراً\n`,
+            project: `مرحباً،\n\nأنا مطوّر/صاحب مشروع وأرغب بالتواصل لعرض فكرة مشروع (ملخص):\n- الفكرة: تطبيق لإدارة المواعيد\n- المطلوب: تصميم واجهة + تطوير الواجهة الخلفية\n- الإطار الزمني المتوقع: 4 أسابيع\n\nهل يمكنكم التواصل لمناقشة التفاصيل؟\n`,
+            support: `مرحباً فريق الدعم،\n\nأواجه المشكلة التالية عند استخدام التطبيق: \n- وصف المشكلة: لا يتم حفظ الإعدادات بعد الإغلاق\n- الأجهزة/المتصفح: Windows 10 - Chrome\n\nالخطوات التي قمت بها لمحاولة الحل: إعادة تحميل الصفحة ومسح الكاش.\n\nأرجو مساعدتكم.\n`
+        };
+
+        const templateSelect = document.getElementById('template');
+        const message = document.getElementById('message');
+
+        templateSelect.addEventListener('change', (e) => {
+            const key = e.target.value;
+            if (templates[key]) message.value = templates[key];
+        });
+
+        document.getElementById('send').addEventListener('click', () => {
+            // محاكاة الإرسال — يمكنك تبديلها لطلب شبكة لاحقاً
+            alert('تم إرسال الرسالة (محاكاة)\n\n' +
+                'من: ' + document.getElementById('name').value + '\n' +
+                'البريد: ' + document.getElementById('email').value + '\n\n' +
+                document.getElementById('message').value);
+        });
+
+        document.getElementById('clear').addEventListener('click', () => {
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('message').value = '';
+            document.getElementById('template').value = '';
+        });
+    </script>
+</body>
+
+</html>

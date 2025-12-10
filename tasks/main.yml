@@ -1,0 +1,40 @@
+# install nginx
+- name: Install Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: yes
+  notify: Restart Nginx
+
+# copy files
+- name: Copy website files
+  ansible.builtin.copy:
+    src: files/website/index.html
+    dest: /var/www/html/
+    owner: www-data
+    group: www-data
+    mode: '0644'
+  notify: Restart Nginx
+
+# template for nginx site
+- name: Configure Nginx site
+  ansible.builtin.template:
+    src: mywebsite.conf.j2
+    dest: /etc/nginx/sites-available/mywebsite.conf
+  notify: Restart Nginx
+
+# enable site
+- name: Enable site
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/mywebsite.conf
+    dest: /etc/nginx/sites-enabled/mywebsite.conf
+    state: link
+    force: yes
+  notify: Restart Nginx
+
+# remove default site
+- name: Remove default site
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Restart Nginx
